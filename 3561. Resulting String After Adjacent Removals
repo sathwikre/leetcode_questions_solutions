@@ -1,0 +1,29 @@
+class Solution {
+    public String resultingString(String s) {
+        
+
+
+        Stack<Character> st=new Stack<>();
+        if(s.length()<=1){
+            return s;
+        }
+        st.push(s.charAt(0));
+        for(int i=1;i<s.length();i++){
+            char ch=s.charAt(i);
+           if (!st.isEmpty() &&
+                ( (char)((ch - 'a' + 25) % 26 + 'a') == st.peek() ||
+                  (char)((ch - 'a' + 1) % 26 + 'a') == st.peek() )) {
+
+                st.pop();
+            }else {
+    st.push(ch);
+}
+        }
+        StringBuilder sb=new StringBuilder();
+        while(!st.isEmpty()){
+            sb.append(st.pop());
+
+        }
+        return new String(sb.reverse());
+    }
+}
