@@ -1,0 +1,41 @@
+class Solution {
+    public String dayOfTheWeek(int day, int month, int year) {
+        int ans=0;
+        String[] arr={"Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"};    
+        int[] months={0,3,3,6,1,4,6,2,5,0,3,5};
+        int yearnum=4;
+        if(year>=1600&&year<=1699){
+            yearnum=6;
+        }
+        if(year>=1700&&year<=1799){
+            yearnum=4;
+        }
+        if(year>=1800&&year<=1899){
+            yearnum=2;
+        }
+        if(year>=1900&&year<=1999){
+            yearnum=0;
+        }
+        if(year>=2000&&year<=2099){
+            yearnum=6;
+        }
+        int yearlast = year % 100;
+        int div=yearlast/4;
+        int datenum=day;
+        int mon=months[month-1];
+        int sum=mon+datenum+div+yearlast+yearnum;
+        int last=sum%7;
+        if(leap(year)){
+            if(month==1||month==2){
+                return arr[(last + 6) % 7];
+            }
+        }
+        return arr[last];
+    }
+    static boolean leap(int y){
+        if ((y % 400 == 0) || (y % 4 == 0 && y % 100 != 0)){
+            return true;
+        }
+        return false;
+    }
+}
