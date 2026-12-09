@@ -1,0 +1,24 @@
+class Solution {
+    public int waysToSplitArray(int[] nums) {
+        long[] pref = new long[nums.length];
+        long[] suf = new long[nums.length];
+
+        long sum=0;
+        for(int i=0;i<nums.length;i++){
+            sum+=nums[i];
+            pref[i]=sum;
+        }
+        long sum1=0;
+        for(int i=nums.length-1;i>=0;i--){
+            sum1+=nums[i];
+            suf[i]=sum1;
+        }
+        int c=0;
+        for(int i=0;i<nums.length-1;i++){
+            if(pref[i]>=suf[i+1]){
+                c++;
+            }
+        }
+        return c;
+    }
+}
