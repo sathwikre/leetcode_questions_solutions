@@ -1,0 +1,41 @@
+class ProductOfNumbers {
+    List<Integer> arr;
+    List<Integer> pref;
+    public ProductOfNumbers() {
+        arr=new ArrayList<>();
+        pref=new ArrayList<>();
+    }
+    
+    public void add(int num) {
+        arr.add(num);
+        if(num==0){
+            pref.clear();
+        }
+        else if(pref.size()>0){
+             pref.add(pref.get(pref.size()-1)*num);
+        }else{
+            pref.add(num);
+        }
+       
+
+    }
+    
+    public int getProduct(int k) {
+        int n=pref.size();
+        if(k>n){
+            return 0;
+        }
+        if(k==n){
+            return pref.get(n-1);
+        }else{
+             return pref.get(n-1)/pref.get(pref.size()-k-1);
+        }
+    }
+}
+
+/**
+ * Your ProductOfNumbers object will be instantiated and called as such:
+ * ProductOfNumbers obj = new ProductOfNumbers();
+ * obj.add(num);
+ * int param_2 = obj.getProduct(k);
+ */
