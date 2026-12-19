@@ -1,0 +1,29 @@
+class Solution {
+     static final int MOD = 1000000007;
+    public int numPrimeArrangements(int n) {
+        int c=0;
+        for(int i=1;i<=n;i++){
+            if(isprime(i)){
+                c++;
+            }
+        }
+        int nc=n-c;
+        return  (int)(fact(c) * fact(nc) % MOD);
+    }
+    static boolean isprime(int n){
+        if(n<=1) return false;
+        for(int i=2;i<n;i++){
+            if(n%i==0){
+                return false;
+            }
+        }
+        return true;
+    }
+    static long fact(int n){
+        long ans=1;
+        for(int i=1;i<=n;i++){
+            ans = (ans * i) % MOD;
+        }
+        return ans;
+    }
+}
