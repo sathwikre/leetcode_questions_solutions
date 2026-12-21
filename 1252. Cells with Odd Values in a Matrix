@@ -4,6 +4,7 @@ class Solution {
     }
     static int find(int[][] arr,int m,int n){
         int[][] ans=new int[m][n];
+        
         for(int[] val:arr){
             int row=val[0];
             int col=val[1];
